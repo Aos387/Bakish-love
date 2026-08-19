@@ -81,7 +81,7 @@ const codeCharacters = [
     "null",
     "LOVE",
     "BAKISH",
-    "<3",
+    "Para El Amor No Existe Distancia",
     "1010",
     "::",
     "&&",
