@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050008;
+}
+
+body {
+    position: relative;
+    font-family: monospace;
+}
+
+/* =========================
+   FONDO
+========================= */
+
+#background {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+}
+
+/* =========================
+   CORAZÓN
+========================= */
+
+#heart {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+/* =========================
+   MENSAJE FINAL
+========================= */
+
+#message {
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    color: #ff1744;
+
+    text-shadow:
+        0 0 8px #ff1744,
+        0 0 20px #ff1744,
+        0 0 40px rgba(255, 23, 68, 0.8);
+}
+
+#message span:first-child {
+    display: block;
+
+    font-size: clamp(35px, 8vw, 100px);
+
+    font-weight: bold;
+
+    letter-spacing: 8px;
+}
+
+#message span:last-child {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: clamp(20px, 4vw, 45px);
+
+    opacity: 0.9;
+}
+
+#message.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+/* =========================
+   MÓVIL
+========================= */
+
+@media (max-width: 600px) {
+
+    #message span:first-child {
+        letter-spacing: 4px;
+    }
+
+}
