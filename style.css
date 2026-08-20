@@ -71,6 +71,7 @@ body {
         opacity 2s ease,
         transform 2s ease;
 
+    /* MORADO */
     color: #b000ff;
 
     text-shadow:
@@ -79,7 +80,7 @@ body {
         0 0 28px rgba(176, 0, 255, 0.7);
 }
 
-/* BAKISH */
+/* BAKISH CENTRAL */
 
 #message span:first-child {
     display: block;
