@@ -1,6 +1,5 @@
 /* =========================================================
    BAKISH <3
-   Código romántico
 ========================================================= */
 
 const backgroundCanvas = document.getElementById("background");
@@ -38,11 +37,9 @@ function resizeCanvas() {
     createHeartTargets();
 }
 
-window.addEventListener("resize", resizeCanvas);
-
 
 /* =========================================================
-   CONFIGURACIÓN
+   TIEMPOS
 ========================================================= */
 
 const startTime = performance.now();
@@ -81,7 +78,6 @@ const codeCharacters = [
     "null",
     "LOVE",
     "BAKISH",
-    "Para El Amor No Existe Distancia",
     "1010",
     "::",
     "&&",
@@ -93,61 +89,86 @@ const codeCharacters = [
 
 let columns = [];
 
+
 function createColumns() {
 
     columns = [];
 
-    const fontSize = width < 600 ? 13 : 16;
+    const fontSize =
+        width < 600
+            ? 13
+            : 16;
 
-    const columnCount = Math.floor(width / fontSize);
+    const columnCount =
+        Math.floor(width / fontSize);
 
     for (let i = 0; i < columnCount; i++) {
 
         columns.push({
+
             x: i * fontSize,
 
-            y: Math.random() * height,
+            y:
+                Math.random() *
+                height,
 
             speed:
-                (Math.random() * 1.8) +
-                (width < 600 ? 0.5 : 0.8),
+                Math.random() * 1.8 + 0.8,
 
             length:
-                Math.floor(Math.random() * 12) + 4,
+                Math.floor(
+                    Math.random() * 12
+                ) + 4,
 
             opacity:
-                Math.random() * 0.55 + 0.15,
-
-            delay:
-                Math.random() * 3000
+                Math.random() * 0.55 + 0.15
         });
     }
 }
 
+
+/* =========================================================
+   DIBUJAR CÓDIGO
+========================================================= */
+
 function drawBackground() {
 
-    /*
-        Dejamos una pequeña estela para que
-        el código parezca realmente caer.
-    */
+    bg.fillStyle =
+        "rgba(5, 0, 8, 0.16)";
 
-    bg.fillStyle = "rgba(5, 0, 8, 0.16)";
+    bg.fillRect(
+        0,
+        0,
+        width,
+        height
+    );
 
-    bg.fillRect(0, 0, width, height);
+    const fontSize =
+        width < 600
+            ? 13
+            : 16;
 
-    const fontSize = width < 600 ? 13 : 16;
-
-    bg.font = `${fontSize}px monospace`;
+    bg.font =
+        `${fontSize}px monospace`;
 
     for (const column of columns) {
 
-        for (let i = 0; i < column.length; i++) {
+        for (
+            let i = 0;
+            i < column.length;
+            i++
+        ) {
 
             const y =
                 column.y -
                 i * fontSize;
 
-            if (y < 0 || y > height) continue;
+            if (
+                y < 0 ||
+                y > height
+            ) {
+                continue;
+            }
 
             const character =
                 codeCharacters[
@@ -159,11 +180,10 @@ function drawBackground() {
 
             const brightness =
                 column.opacity *
-                (1 - i / column.length);
-
-            /*
-                Color morado del código
-            */
+                (
+                    1 -
+                    i / column.length
+                );
 
             bg.fillStyle =
                 `rgba(174, 0, 255, ${brightness})`;
@@ -179,7 +199,8 @@ function drawBackground() {
 
         if (
             column.y -
-            column.length * fontSize >
+            column.length *
+            fontSize >
             height
         ) {
 
@@ -206,6 +227,7 @@ const easterEggWords = [
 ];
 
 let easterEggs = [];
+
 
 function createEasterEgg() {
 
@@ -247,6 +269,7 @@ function createEasterEgg() {
     });
 }
 
+
 function drawEasterEggs() {
 
     ctx.save();
@@ -254,18 +277,20 @@ function drawEasterEggs() {
     ctx.font =
         `${width < 600 ? 11 : 15}px monospace`;
 
-    for (let i = easterEggs.length - 1; i >= 0; i--) {
+    for (
+        let i = easterEggs.length - 1;
+        i >= 0;
+        i--
+    ) {
 
-        const egg = easterEggs[i];
+        const egg =
+            easterEggs[i];
 
         egg.life++;
 
         const progress =
-            egg.life / egg.maxLife;
-
-        /*
-            Fade in / fade out
-        */
+            egg.life /
+            egg.maxLife;
 
         if (progress < 0.2) {
 
@@ -276,7 +301,10 @@ function drawEasterEggs() {
 
             egg.alpha =
                 1 -
-                ((progress - 0.75) / 0.25);
+                (
+                    (progress - 0.75) /
+                    0.25
+                );
 
         } else {
 
@@ -286,7 +314,8 @@ function drawEasterEggs() {
         ctx.fillStyle =
             `rgba(214, 0, 255, ${egg.alpha * 0.65})`;
 
-        ctx.shadowColor = "#b000ff";
+        ctx.shadowColor =
+            "#b000ff";
 
         ctx.shadowBlur = 10;
 
@@ -296,7 +325,10 @@ function drawEasterEggs() {
             egg.y
         );
 
-        if (egg.life >= egg.maxLife) {
+        if (
+            egg.life >=
+            egg.maxLife
+        ) {
 
             easterEggs.splice(i, 1);
         }
@@ -307,28 +339,22 @@ function drawEasterEggs() {
 
 
 /* =========================================================
-   CORAZÓN
+   CORAZÓN MATEMÁTICO
 ========================================================= */
 
 let heartTargets = [];
+
 let heartParticles = [];
 
-
-/*
-    Ecuación matemática del corazón.
-
-    x = 16 sin³(t)
-    y = 13 cos(t)
-        - 5 cos(2t)
-        - 2 cos(3t)
-        - cos(4t)
-*/
 
 function heartFunction(t) {
 
     const x =
         16 *
-        Math.pow(Math.sin(t), 3);
+        Math.pow(
+            Math.sin(t),
+            3
+        );
 
     const y =
         13 * Math.cos(t) -
@@ -343,65 +369,62 @@ function heartFunction(t) {
 }
 
 
+/* =========================================================
+   CREAR CORAZÓN
+========================================================= */
+
 function createHeartTargets() {
 
     heartTargets = [];
-
-    /*
-        Más partículas en ordenador,
-        menos en móvil para mantener fluidez.
-    */
 
     const particleCount =
         width < 600
             ? 280
             : 520;
 
-    /*
-        Escala adaptativa
-    */
-
     const scale =
-        Math.min(width, height) *
-        (width < 600 ? 0.017 : 0.022);
+        Math.min(
+            width,
+            height
+        ) *
+        (
+            width < 600
+                ? 0.017
+                : 0.022
+        );
 
-    for (let i = 0; i < particleCount; i++) {
+    for (
+        let i = 0;
+        i < particleCount;
+        i++
+    ) {
 
         const t =
-            (i / particleCount) *
+            (
+                i /
+                particleCount
+            ) *
             Math.PI *
             2;
-
-        /*
-            Un poco de variación para que
-            no parezca una línea perfecta.
-        */
 
         const heart =
             heartFunction(t);
 
-        /*
-            Posición final
-        */
-
         const targetX =
             width / 2 +
-            heart.x * scale;
+            heart.x *
+            scale;
 
         const targetY =
             height / 2 -
-            heart.y * scale;
+            heart.y *
+            scale;
 
         heartTargets.push({
 
             x: targetX,
 
-            y: targetY,
-
-            rotationOffset:
-                Math.random() *
-                Math.PI *
-                2
+            y: targetY
         });
     }
 
@@ -410,14 +433,18 @@ function createHeartTargets() {
 
 
 /* =========================================================
-   PARTÍCULAS DEL CORAZÓN
+   CREAR PARTÍCULAS
 ========================================================= */
 
 function createHeartParticles() {
 
     heartParticles = [];
 
-    for (let i = 0; i < heartTargets.length; i++) {
+    for (
+        let i = 0;
+        i < heartTargets.length;
+        i++
+    ) {
 
         const target =
             heartTargets[i];
@@ -425,48 +452,42 @@ function createHeartParticles() {
         heartParticles.push({
 
             x:
-                width / 2 +
-                (Math.random() - 0.5) *
+                Math.random() *
                 width,
 
             y:
-                height / 2 +
-                (Math.random() - 0.5) *
+                Math.random() *
                 height,
 
-            targetX: target.x,
+            targetX:
+                target.x,
 
-            targetY: target.y,
+            targetY:
+                target.y,
 
             size:
                 width < 600
-                    ? 9
-                    : 11,
-
-            rotation:
-                Math.random() *
-                Math.PI *
-                2,
+                    ? 8
+                    : 10,
 
             delay:
                 Math.random() *
-                0.8,
-
-            random:
-                Math.random()
+                0.8
         });
     }
 }
 
 
 /* =========================================================
-   INTERPOLACIÓN
+   EASING
 ========================================================= */
 
 function easeInOutCubic(t) {
 
     return t < 0.5
+
         ? 4 * t * t * t
+
         : 1 -
           Math.pow(
               -2 * t + 2,
@@ -489,21 +510,21 @@ function drawHeart(now) {
     );
 
     const elapsed =
-        now - startTime;
+        now -
+        startTime;
 
     /*
-        Antes de los 2 segundos
-        no aparece el corazón.
+        Los primeros 2 segundos
+        solamente vemos código.
     */
 
-    if (elapsed < HEART_DELAY) {
+    if (
+        elapsed <
+        HEART_DELAY
+    ) {
 
         return;
     }
-
-    /*
-        Progreso de formación
-    */
 
     const formationElapsed =
         elapsed -
@@ -521,10 +542,10 @@ function drawHeart(now) {
             heartFormation
         );
 
-    /*
-        Cuando termina:
-        empieza la rotación.
-    */
+
+    /* =========================
+       CORAZÓN TERMINADO
+    ========================= */
 
     if (
         heartFormation >= 1 &&
@@ -538,8 +559,12 @@ function drawHeart(now) {
             .classList.add("show");
     }
 
+
     /*
-        Rotación lenta y continua.
+        Giro continuo.
+        Sin latido.
+        Sin rebote.
+        Sin zoom.
     */
 
     if (heartFinished) {
@@ -547,48 +572,44 @@ function drawHeart(now) {
         rotation += 0.006;
     }
 
-    ctx.save();
 
-    /*
-        Centro del corazón
-    */
+    ctx.save();
 
     ctx.translate(
         width / 2,
         height / 2
     );
 
-    /*
-        Rotación 3D simulada.
 
-        Usamos escala horizontal para
-        crear sensación de giro.
+    /*
+        Simulación de giro 3D.
     */
 
     const spin =
         Math.cos(rotation);
-
-    const perspective =
-        0.25 +
-        Math.abs(spin) * 0.75;
 
     ctx.scale(
         spin,
         1
     );
 
-    /*
-        Volvemos a trasladar
-        las partículas respecto al centro.
-    */
 
-    for (let i = 0; i < heartParticles.length; i++) {
+    /* =========================
+       PARTÍCULAS
+    ========================= */
+
+    for (
+        let i = 0;
+        i < heartParticles.length;
+        i++
+    ) {
 
         const particle =
             heartParticles[i];
 
         const target =
             heartTargets[i];
+
 
         /*
             Formación progresiva
@@ -599,41 +620,31 @@ function drawHeart(now) {
                 0,
                 Math.min(
                     1,
-                    (eased -
+                    (
+                        eased -
                         particle.delay *
-                        0.25)
-                    /
+                        0.25
+                    ) /
                     0.75
                 )
             );
 
+
         /*
-            Movimiento hacia el corazón
+            Posición inicial
         */
 
-        const x =
-            particle.x +
-            (
-                target.x -
-                width / 2 -
-                particle.x +
-                width / 2
-            ) *
-            progress;
+        const startX =
+            particle.x -
+            width / 2;
 
-        const y =
-            particle.y +
-            (
-                target.y -
-                height / 2 -
-                particle.y +
-                height / 2
-            ) *
-            progress;
+        const startY =
+            particle.y -
+            height / 2;
+
 
         /*
-            Cuando ya está formado,
-            usamos su posición final.
+            Posición final
         */
 
         const finalX =
@@ -644,26 +655,44 @@ function drawHeart(now) {
             target.y -
             height / 2;
 
-        let drawX =
-            heartFinished
-                ? finalX
-                : x - width / 2;
-
-        let drawY =
-            heartFinished
-                ? finalY
-                : y - height / 2;
 
         /*
-            Pequeña profundidad falsa.
+            Movimiento
         */
 
-        const depth =
+        const x =
+            startX +
+            (
+                finalX -
+                startX
+            ) *
+            progress;
+
+        const y =
+            startY +
+            (
+                finalY -
+                startY
+            ) *
+            progress;
+
+
+        /*
+            Una vez formado,
+            queda completamente fijo
+            respecto al corazón.
+        */
+
+        const drawX =
             heartFinished
-                ? 0.8 +
-                  0.2 *
-                  Math.abs(spin)
-                : 1;
+                ? finalX
+                : x;
+
+        const drawY =
+            heartFinished
+                ? finalY
+                : y;
+
 
         ctx.save();
 
@@ -672,31 +701,38 @@ function drawHeart(now) {
             drawY
         );
 
-        ctx.scale(
-            depth,
-            depth
-        );
 
         /*
-            Texto BAKISH
+            BAKISH DEL CORAZÓN
         */
 
         ctx.font =
-            `bold ${particle.size}px monospace`;
+            `bold ${
+                particle.size
+            }px monospace`;
 
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textAlign =
+            "center";
+
+        ctx.textBaseline =
+            "middle";
+
+
+        /*
+            MORADO
+        */
 
         ctx.fillStyle =
-            "#ff1744";
+            "#b000ff";
 
         ctx.shadowColor =
-            "#ff003c";
+            "#b000ff";
 
         ctx.shadowBlur =
             heartFinished
-                ? 8
+                ? 7
                 : 5;
+
 
         ctx.fillText(
             "BAKISH",
@@ -712,28 +748,16 @@ function drawHeart(now) {
 
 
 /* =========================================================
-   LOOP PRINCIPAL
+   ANIMACIÓN PRINCIPAL
 ========================================================= */
 
 function animate(now) {
 
-    /*
-        Fondo
-    */
-
     drawBackground();
-
-    /*
-        Easter eggs
-    */
 
     createEasterEgg();
 
     drawEasterEggs();
-
-    /*
-        Corazón
-    */
 
     drawHeart(now);
 
@@ -744,7 +768,7 @@ function animate(now) {
 
 
 /* =========================================================
-   INICIALIZACIÓN
+   INICIO
 ========================================================= */
 
 resizeCanvas();
