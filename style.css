@@ -48,7 +48,7 @@ body {
 }
 
 /* =========================
-   MENSAJE FINAL
+   TEXTO CENTRAL
 ========================= */
 
 #message {
@@ -71,32 +71,38 @@ body {
         opacity 2s ease,
         transform 2s ease;
 
-    color: #ff1744;
+    color: #b000ff;
 
     text-shadow:
-        0 0 8px #ff1744,
-        0 0 20px #ff1744,
-        0 0 40px rgba(255, 23, 68, 0.8);
+        0 0 6px #b000ff,
+        0 0 14px #b000ff,
+        0 0 28px rgba(176, 0, 255, 0.7);
 }
+
+/* BAKISH */
 
 #message span:first-child {
     display: block;
 
-    font-size: clamp(35px, 8vw, 100px);
+    font-size: clamp(24px, 5vw, 60px);
 
     font-weight: bold;
 
-    letter-spacing: 8px;
+    letter-spacing: 5px;
 }
+
+/* <3Muak<3 */
 
 #message span:last-child {
     display: block;
 
-    margin-top: 5px;
+    margin-top: 8px;
 
-    font-size: clamp(20px, 4vw, 45px);
+    font-size: clamp(14px, 2.8vw, 28px);
 
-    opacity: 0.9;
+    letter-spacing: 2px;
+
+    opacity: 0.95;
 }
 
 #message.show {
@@ -114,7 +120,13 @@ body {
 @media (max-width: 600px) {
 
     #message span:first-child {
-        letter-spacing: 4px;
+        font-size: 25px;
+        letter-spacing: 3px;
     }
 
+    #message span:last-child {
+        font-size: 14px;
+        margin-top: 6px;
+        letter-spacing: 1px;
+    }
 }
