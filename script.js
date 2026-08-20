@@ -722,11 +722,11 @@ function drawHeart(now) {
             MORADO
         */
 
-        ctx.fillStyle =
-            "#b000ff";
+       ctx.fillStyle =
+    "#ff1744";
 
-        ctx.shadowColor =
-            "#b000ff";
+ctx.shadowColor =
+    "#ff1744";
 
         ctx.shadowBlur =
             heartFinished
