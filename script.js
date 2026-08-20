@@ -725,7 +725,7 @@ function drawHeart(now) {
        ctx.fillStyle =
     "#ff1744";
 
-ctx.shadowColor =
+      ctx.shadowColor =
     "#ff1744";
 
         ctx.shadowBlur =
